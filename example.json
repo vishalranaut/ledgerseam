@@ -1,0 +1,21 @@
+[
+  {
+    "id": "sale",
+    "legs": [
+      {
+        "account": "cash",
+        "currency": "INR",
+        "amount": 400
+      },
+      {
+        "account": "sales",
+        "currency": "INR",
+        "amount": -400
+      }
+    ]
+  },
+  {
+    "id": "void",
+    "reversal": "sale"
+  }
+]
