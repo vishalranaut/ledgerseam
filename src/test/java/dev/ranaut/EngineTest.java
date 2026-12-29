@@ -47,4 +47,17 @@ class EngineTest {
                 List.of(
                     new Engine.Entry("bad", null, List.of(a, new Engine.Leg("x", "USD", -150))))));
   }
+
+  @Test
+  void reverseEveryCurrencyExactlyOnce() {
+    var legs = List.of(
+        new Engine.Leg("a", "INR", 20), new Engine.Leg("b", "INR", -20),
+        new Engine.Leg("a", "USD", -9), new Engine.Leg("b", "USD", 9));
+    var original = new Engine.Entry("sale", null, legs);
+    var undo = new Engine.Entry("refund", "sale", null);
+    var result = engine.evaluate(List.of(original, undo, original, undo));
+    assertEquals(2, result.accepted());
+    assertEquals(Map.of("INR", 0L, "USD", 0L), result.balances().get("a"));
+    assertEquals(result.balances().get("a"), result.balances().get("b"));
+  }
 }
